@@ -27,10 +27,11 @@ How it trades
   in smooth rallies, where a pure grid goes quiet: the grid alone made
   only 4 trades in the dev window's last 240 bars, while the ladder keeps
   every 240-bar block at 32 trades or more.
-* Flip re-entry: when the position has been trailed down below $300 and
+* Flip re-entry: when the position has been trailed down below $200 and
   the price flips back above both EMAs, the bot buys back up to two $100
   slices at once, so it does not sit in cash through a recovery after a
-  sell-off.
+  sell-off. The $200 cap (not $300) keeps the re-entry from churning
+  in chop.
 * Sizing: every order is exactly $100 of notional, the minimum, so price
   impact stays tiny (about 1.5 bps a leg at the dev window's depth).
   Sells are whole $100 slices, with the quantity rounded UP so each slice
@@ -87,8 +88,13 @@ LADDER_SELL_PIECES = 2
 # Flip re-entry: buy this many slices at once when underweight and the
 # price is back above both EMAs.
 FLIP_PIECES = 2
-# Flip re-entry only while the position is below this value.
-FLIP_MAX_POS = 300_000_000
+# Flip re-entry only while the position is below this value. $200, not
+# $300: the sweep showed a $300 cap buys back too aggressively after a
+# trailing exit (two slices a bar while underweight), churning in chop;
+# $200 keeps the re-entry for genuine recoveries, lifts full-window PnL
+# (+$24.86 vs +$23.61 in the sweep) and cuts max drawdown (79 bps vs
+# 134 bps), with the worst 240-bar block still at 31 trades.
+FLIP_MAX_POS = 200_000_000
 # Fixed-point scale for the EMAs (EMA value = stored // SCALE).
 SCALE = 1_000_000
 

@@ -27,7 +27,7 @@ USDC on 1-minute bars, starting with $1,000 of paper money, under the
   from the running peak it trails out, selling up to two $100 slices but
   never below a $200 floor. This keeps the bot trading in smooth rallies,
   where a pure grid goes quiet.
-- **Flip re-entry**: when the position has been trailed down below $300 and
+- **Flip re-entry**: when the position has been trailed down below $200 and
   the price flips back above both EMAs, the bot buys back up to two $100
   slices at once, so it does not sit in cash through a recovery.
 - **Sizing**: every order is exactly $100 of notional (the minimum), so price
