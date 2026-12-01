@@ -42,9 +42,9 @@ How it trades
   same orders.
 * Slippage cap: every order names max_slippage_bps = 100 (1%).
 
-Dev-window result with the kit's grade-local: net PnL +$23.61 (see
-BUILD-REPORT.md), 228 trades, max drawdown 1.34%. Every 240-bar block of
-the dev window, run standalone as a race proxy, makes 32+ trades with
+Dev-window result with the kit's grade-local: net PnL +$13.63 (see
+BUILD-REPORT.md), 204 trades, max drawdown 0.92%. Every 240-bar block of
+the dev window, run standalone as a race proxy, makes 25+ trades with
 mostly positive PnL. Gate: PnL > 0.
 """
 

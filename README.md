@@ -41,11 +41,11 @@ USDC on 1-minute bars, starting with $1,000 of paper money, under the
 
 ## Results (dev window, kit's grade-local)
 
-- Net PnL: **+$16.78** (dev gate: PnL > 0 — PASS)
-- Trades: **250** (guardrail needs 20 on the race window)
-- Max drawdown: **1.35%** (guardrail: 25% max)
+- Net PnL: **+$13.63** (dev gate: PnL > 0 — PASS)
+- Trades: **204** (guardrail needs 20 on the race window)
+- Max drawdown: **0.92%** (guardrail: 25% max)
 - Every 240-bar block of the dev window, run standalone as a race proxy,
-  makes 32+ trades.
+  makes 25+ trades.
 
 ## Run locally
 

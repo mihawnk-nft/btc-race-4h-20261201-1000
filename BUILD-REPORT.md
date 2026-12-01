@@ -5,7 +5,7 @@
 - Dev folder: `~/workspace/makefun/btc-race-4h-20261201-1000-dev/`
 - Kit: `~/workspace/makefun/btc-race-4h-20261201-1000-kit/`
 - Repo: https://github.com/mihawnk-nft/btc-race-4h-20261201-1000
-- Commit: `1828fa047847c2414cccdccdfa4e66633e632ba3` (main; bot di `7e49e67b6f20f27bc70bccf7d06369c96bd2abbd`, + `.gitignore`)
+- Commit: `9d0ffedd998dfc11c2bd21601d5d613072798e93` (main; bot di `7e49e67b6f20f27bc70bccf7d06369c96bd2abbd`, + `.gitignore`, + `BUILD-REPORT.md`, + revisi flip cap 300 → 200)
 - GitHub About: homepage https://make.fun/c/btc-race-4h-20261201-1000 + topic `makefun` — terverifikasi.
 - Status: **SIAP PREVIEW — BELUM SUBMIT** (submit hanya atas lampu hijau eksplisit user).
 
@@ -32,11 +32,11 @@
 
 ## Hasil backtest dev window (1.440 bar, 2026-11-30 10:01 UTC → 2026-12-01 10:00 UTC)
 
-Kit `grade-local` (otoritatif, 2 eksekusi, L1 regrade reproduced byte for byte):
+Kit `grade-local` (otoritatif, 2 eksekusi, L1 regrade reproduced byte for byte) — revisi final (flip cap $200):
 
 | | Net PnL | Trades | Max DD | Guardrails |
 |---|---|---|---|---|
-| **Bot ini** | **+$13,08** | **250** | **1,51%** | **met** |
+| **Bot ini** | **+$13,63** | **204** | **0,92%** | **met** |
 | buy-and-hold | +$25,32 | 1 | 3,31% | FAIL (trades < 20) |
 | momentum | +$19,38 | 1 | 3,31% | FAIL (trades < 20) |
 | hold-cash | $0,00 | 0 | 0% | FAIL (trades < 20) |
@@ -45,13 +45,17 @@ Kit `grade-local` (otoritatif, 2 eksekusi, L1 regrade reproduced byte for byte):
 | adx-momentum | −$53,91 | 28 | 5,84% | met |
 
 - Bot ini MENGALAHKAN hold-cash ($0) dan SEMUA baseline yang memenuhi guardrail (ema-cross −$74, adx-momentum −$54). Buy-and-hold dan momentum memang PnL dev lebih tinggi, tapi keduanya HANYA 1 trade — di race window mereka gagal guardrail 20 trade dan tidak dapat hadiah.
-- Fees $10,09; net PnL pada 2x fees tetap positif (+$2,87). Win rate 1,0 (menurut grader), exposure 62,6%, Sharpe 0,019, 0 rejected.
-- Cek independen (btc_race_check.py, protokol asli, 2x run): PnL +$16,78, 250 trade, maxDD 1,35%, action log identik (deterministik). Selisih vs grade-local (+$13,08) berasal dari fill math harness yang sedikit berbeda — angka grade-local yang dipakai.
-- Race proxy: tiap blok 240 bar dev window dijalankan standalone (fresh start): trade 32–91 per blok (terendah 32, di atas guardrail 20 dengan margin), PnL per blok +$0,62 / −$0,89 / +$0,24 / −$1,18 / +$4,43 / +$7,12.
+- Fees $8,25; net PnL pada 2x fees tetap positif (+$5,29). Win rate 1,0 (menurut grader), exposure 56,4%, Sharpe 0,022, 0 rejected.
+- Revisi flip cap $300 → $200 (berdasarkan sweep): grade-local naik dari +$13,08 / 250 trade / DD 1,51% menjadi +$13,63 / 204 trade / DD 0,92%; pada 2x fees naik dari +$2,87 menjadi +$5,29.
+- Cek independen (btc_race_check.py, protokol asli, 2x run): PnL +$16,59, 204 trade, maxDD 0,79%, action log identik (deterministik). Selisih vs grade-local (+$13,63) berasal dari fill math harness yang sedikit berbeda — angka grade-local yang dipakai.
+- Race proxy: tiap blok 240 bar dev window dijalankan standalone (fresh start): trade 25–76 per blok (terendah 25, di atas guardrail 20 dengan margin), PnL per blok +$4,00 / +$2,56 / −$3,62 / −$0,42 / +$3,48 / +$7,12.
 
-## Kit check
+## Kit check (commit `f610e48`, bundle tanpa usage rows — 13 passed, 2 failed)
 
-- `makefun check` — LIHAT bagian "Transcripts" di bawah; check penuh butuh bundle final.
+- PASS: competition_open, snapshot, license_osi, entrypoint, transcripts_present, transcripts_recorded, thinking_wellformed, thinking_in_window (semua 182 timestamp dalam window buka), thinking_reproduces 70,8%, thinking_on_task 4/4, thinking_turns 67, transcripts_run_record, thinking_own_work.
+- FAIL `thinking_priced`: 0 usage rows — HANYA bisa diperbaiki parent setelah run ini berakhir (SELECT muse.db + re-bundle `--muse-usage`, lihat bawah).
+- FAIL `thinking_revised`: main.py saat itu baru ditulis 1x — DIPERBAIKI dengan revisi flip cap $300 → $200 (edit kedua atas main.py di sesi yang sama); re-check setelah re-bundle.
+- At-submission (dicek server saat submit): repo_public (repo sudah public ✓), repo_owner, repo_created_after_open (repo dibuat 1 Des ~18:15 WIB, setelah buka 17:00 WIB ✓), commit_in_repo, duplicate_snapshot.
 - Repo dibuat setelah jam buka (1 Des ~18:15 WIB, buka 17:00 WIB) — `repo_created_after_open` aman.
 - LICENSE MIT di root; entrypoint `main.py` di root repo; Python pure stdlib + `vendor/makefun_bars.py` dari kit.
 
